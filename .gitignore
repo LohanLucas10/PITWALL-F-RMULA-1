@@ -1,0 +1,9 @@
+pitwall
+pitwall.exe
+pitwall_test
+pitwall_test.exe
+*.o
+*.obj
+*.exe
+run_out.txt
+logs/*.txt
