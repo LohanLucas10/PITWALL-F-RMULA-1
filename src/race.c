@@ -6,7 +6,9 @@
 #include "logger.h"
 #include "telemetry.h"
 
-static const float TICK_SECONDS = 0.90f;
+/* Cada passo vale 18 s de pista, uns 4 passos por volta. O consumo, o desgaste
+   e a chance dos eventos sao por passo e foram calibrados para esse tamanho. */
+static const float TICK_SECONDS = 18.0f;
 static const float TRACK_KM = 5.30f;
 
 static float driver_progress(const RaceState *race, int idx) {
@@ -64,10 +66,11 @@ static void advance_laps(RaceState *race) {
             race->distance_km[i] = max_dist;
         }
 
-        completed = (int)(race->distance_km[i] / TRACK_KM);
-        if (completed > race->total_laps) {
-            completed = race->total_laps;
-        }
+        /* Na chegada a divisao em float pode dar 29.99999 e a corrida nunca
+           acabaria, por isso quem fez a distancia toda conta como completo. */
+        completed = race->distance_km[i] >= max_dist
+                        ? race->total_laps
+                        : (int)(race->distance_km[i] / TRACK_KM);
         race->completed_laps[i] = completed;
         d->lap = completed >= race->total_laps ? race->total_laps : completed + 1;
     }

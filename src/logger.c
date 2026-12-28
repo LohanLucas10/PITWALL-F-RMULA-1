@@ -1,11 +1,38 @@
 #include "logger.h"
 
 #include <stdio.h>
-#include <time.h>
+#include <string.h>
+
+#ifdef _WIN32
+#include <direct.h>
+#define CRIA_PASTA(p) _mkdir(p)
+#else
+#include <sys/stat.h>
+#define CRIA_PASTA(p) mkdir(p, 0755)
+#endif
 
 static FILE *g_log_file = NULL;
 
+/* A pasta logs nao vai para o git, entao num clone novo ela ainda nao existe. */
+static void garante_pasta(const char *path) {
+    char pasta[256];
+    const char *barra = strrchr(path, '/');
+    size_t n;
+
+    if (!barra) {
+        return;
+    }
+    n = (size_t)(barra - path);
+    if (n == 0 || n >= sizeof(pasta)) {
+        return;
+    }
+    memcpy(pasta, path, n);
+    pasta[n] = '\0';
+    CRIA_PASTA(pasta); /* se ja existe, o fopen abaixo decide */
+}
+
 int logger_init(const char *path) {
+    garante_pasta(path);
     g_log_file = fopen(path, "w");
     if (!g_log_file) {
         return -1;

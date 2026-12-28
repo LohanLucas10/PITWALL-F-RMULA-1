@@ -13,10 +13,19 @@ RM = rm -f
 TARGET_BIN = $(TARGET)
 endif
 
+.PHONY: all test clean
+
 all: $(TARGET)
 
 $(TARGET): $(SRC)
 	$(CC) $(CFLAGS) -o $(TARGET) $(SRC)
+
+# tudo menos o main.c, que tem o seu proprio main
+LIB = $(filter-out src/main.c,$(SRC))
+
+test: tests/test_corrida.c $(LIB)
+	$(CC) $(CFLAGS) -Isrc -o pitwall_test tests/test_corrida.c $(LIB)
+	./pitwall_test
 
 clean:
 	-$(RM) $(TARGET) $(TARGET_BIN) *.o src\*.o src/*.o

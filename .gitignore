@@ -6,4 +6,4 @@ pitwall_test.exe
 *.obj
 *.exe
 run_out.txt
-logs/*.txt
+logs/

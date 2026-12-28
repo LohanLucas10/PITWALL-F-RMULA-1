@@ -51,12 +51,12 @@ void dashboard_render(const RaceState *race) {
     order_by_position(race, order);
 
     printf("\033[H");
-    printf("+-------------------------------------------------------------------+\n");
-    printf("|                    PITWALL - VOLTA %02d/%02d                     |\n",
-           race->leader_lap, race->total_laps);
-    printf("+-------------------------------------------------------------------+\n");
-    printf("| P | PILOTO           | EQ | VOL |  GAP  | VEL | PNEU | COMB | TMP |\n");
-    printf("+-------------------------------------------------------------------+\n");
+    printf("+-----------------------------------------------------------------------+\n");
+    printf("|%26sPITWALL - VOLTA %02d/%02d%24s|\n",
+           "", race->leader_lap, race->total_laps, "");
+    printf("+-----------------------------------------------------------------------+\n");
+    printf("| P | PILOTO           | EQ  | VOL |     GAP | VEL | PNEU | COMB | TMP  |\n");
+    printf("+-----------------------------------------------------------------------+\n");
 
     for (int i = 0; i < MAX_DRIVERS; ++i) {
         const Driver *d = &race->drivers[order[i]];
@@ -70,16 +70,16 @@ void dashboard_render(const RaceState *race) {
             snprintf(gap, sizeof(gap), "+%.2fs", d->gap_to_leader);
         }
 
-        printf("| %d | %-16.16s | %-3.3s| %3d | %6s | %3.0f | %-4s | %4.0f%% | %3.0fC |\n",
+        printf("| %d | %-16.16s | %-3.3s | %3d | %7s | %3.0f | %-4s | %3.0f%% | %3.0fC |\n",
                d->position, d->name, d->team, d->lap, gap, d->speed_kph,
                tire, d->fuel_level, d->engine_temp);
     }
 
-    printf("+-------------------------------------------------------------------+\n");
-    printf("| EVENTO:  %-57.57s |\n", race->events.latest_event);
-    printf("| ESTRAT.: %-57.57s |\n", race->strategy.last_recommendation);
-    printf("| ALERTA:  %-57.57s |\n", race->alerts.latest_alert);
-    printf("+-------------------------------------------------------------------+\n");
+    printf("+-----------------------------------------------------------------------+\n");
+    printf("| EVENTO:  %-60.60s |\n", race->events.latest_event);
+    printf("| ESTRAT.: %-60.60s |\n", race->strategy.last_recommendation);
+    printf("| ALERTA:  %-60.60s |\n", race->alerts.latest_alert);
+    printf("+-----------------------------------------------------------------------+\n");
     fflush(stdout);
 }
 

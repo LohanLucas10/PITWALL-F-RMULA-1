@@ -1,0 +1,23 @@
+name: testes
+
+on: [push, pull_request]
+
+jobs:
+  compila-e-testa:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compilar
+        run: gcc -Wall -Wextra -Werror -std=c11 -O2 -o pitwall src/*.c
+      - name: Testar
+        run: |
+          gcc -Wall -Wextra -std=c11 -O2 -Isrc -o pitwall_test tests/test_corrida.c $(ls src/*.c | grep -v main.c)
+          ./pitwall_test
+      - name: Correr de verdade
+        run: ./pitwall --rapido --semente 7
