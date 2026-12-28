@@ -2,11 +2,6 @@
 
 > Simulador de telemetria de corrida de Formula 1 em tempo real, feito em C.
 
-**Tagline:** Motor de simulacao de telemetria em tempo real - feito em C, inspirado em sistemas de F1.
-
-**Descricao de 1 linha para LinkedIn:**  
-Simulador de telemetria de Formula 1 no terminal, escrito em C, com rastreamento ao vivo de multiplos pilotos, motor de estrategia baseado em regras, deteccao de anomalias e dashboard em tempo real.
-
 ## O que faz
 
 O PitWall simula uma corrida de 30 voltas em tempo real com 8 pilotos.  
