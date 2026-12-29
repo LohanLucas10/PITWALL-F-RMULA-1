@@ -4,7 +4,7 @@ Uma corrida de Fórmula 1 de 30 voltas que roda inteira no terminal, escrita em 
 
 <img src="img/corrida.webp" width="100%" alt="O painel no terminal durante uma corrida: posição, diferença para o líder, velocidade, pneu, combustível, temperatura e os avisos da equipe.">
 
-Se quiser ver a mesma ideia em 3D e mandar na estratégia, tem uma versão para o navegador [no meu site](https://lohanlucas10.github.io/Portifolio/#pitwall).
+Dá para rodar sem baixar nada, num terminal que eu coloquei [no meu site](https://lohanlucas10.github.io/Portifolio/#pitwall). É este mesmo código, compilado para WebAssembly sem mudar uma linha.
 
 > **In English:** a 30-lap Formula 1 race that runs in the terminal, written in C11 with only the standard library. It simulates tyre wear, fuel, engine temperature, overtakes and pit stops for eight drivers, plus a rule-based strategist that scores the pit window. Runs can be reproduced with a seed, and CI builds and tests it on Linux, macOS and Windows.
 

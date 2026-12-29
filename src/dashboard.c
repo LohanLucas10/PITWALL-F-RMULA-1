@@ -67,7 +67,8 @@ void dashboard_render(const RaceState *race) {
         if (d->position == 1) {
             snprintf(gap, sizeof(gap), "LIDER");
         } else {
-            snprintf(gap, sizeof(gap), "+%.2fs", d->gap_to_leader);
+            /* a coluna tem 7 letras: de 100 s para cima sobra uma casa so */
+            snprintf(gap, sizeof(gap), d->gap_to_leader < 99.995f ? "+%.2fs" : "+%.1fs", d->gap_to_leader);
         }
 
         printf("| %d | %-16.16s | %-3.3s | %3d | %7s | %3.0f | %-4s | %3.0f%% | %3.0fC |\n",
